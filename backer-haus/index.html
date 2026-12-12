@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bäcker Haus · Padaria e Confeitaria em Blumenau</title>
+<meta name="description" content="Pães artesanais, cucas, folhados e doces feitos todo dia. Rua Gov. Jorge Lacerda, 1182 – Velha, Blumenau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f8f1e5; --paper:#fffaf2; --crust:#b5652b; --crust-dark:#7a3e17;
+  --ink:#2b1d14; --muted:#6f5a4a; --green:#2f5d3a; --line:#e7d8c2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+.demo{background:var(--ink);color:#f3e6d3;font-size:13px;text-align:center;padding:7px 12px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(248,241,229,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:22px;font-weight:700;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--crust)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--crust);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;font-size:15px;transition:background .2s}
+.btn:hover{background:var(--crust-dark)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.kicker{color:var(--crust);font-weight:600;font-size:15px;margin-bottom:16px}
+.hero h1{font-size:clamp(40px,5.6vw,68px);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--crust)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:30em;margin-bottom:32px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:10px;margin-top:30px;font-size:15px;color:var(--muted)}
+.stars{color:#e0a106;letter-spacing:2px;font-size:18px}
+.hero-art{background:var(--paper);border-radius:28px;border:1px solid var(--line);aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art .badge{position:absolute;bottom:22px;left:22px;background:var(--green);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:500}
+.hero-art .badge b{display:block;font-family:Fraunces,serif;font-size:20px}
+
+section{padding:88px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(32px,4vw,46px)}
+.sec-head p{color:var(--muted);max-width:28em}
+
+.menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cat h3{font-size:24px;padding-bottom:12px;border-bottom:2px solid var(--crust);margin-bottom:8px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:600;display:block}
+.item small{color:var(--muted);font-size:14px}
+.item .price{font-family:Fraunces,serif;font-weight:700;color:var(--crust-dark);white-space:nowrap}
+.note{margin-top:22px;font-size:13px;color:var(--muted)}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.tile{border-radius:20px;overflow:hidden;display:grid;place-items:center;position:relative}
+.tile span{position:absolute;left:14px;bottom:12px;background:rgba(255,250,242,.92);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile svg{width:62%;height:auto}
+.t1{background:#f0dcc0}.t2{background:#e9e0cf}.t3{background:#f3d9c9}.t4{background:#dfe6d6}.t5{background:#f2e3c6}
+
+.reviews{background:var(--green);color:#f4efe4}
+.reviews .sec-head p{color:#cfe0d2}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:26px}
+.rev p{font-size:17px;margin:10px 0 16px}
+.rev small{color:#cfe0d2}
+
+.visit .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px}
+.card h3{font-size:24px;margin-bottom:18px}
+.hours{list-style:none;margin-bottom:28px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hours li.today{color:var(--crust-dark);font-weight:600}
+.addr{color:var(--muted);margin-bottom:24px}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:380px;position:relative;background:#e8e2d4}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.cta-final{text-align:center;padding:96px 0}
+.cta-final h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:16px}
+.cta-final p{color:var(--muted);font-size:18px;margin-bottom:30px}
+
+footer{background:var(--ink);color:#d9c9b5;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:#fff}
+
+.wa-float{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+@media (max-width:860px){
+  .nav ul,.nav>.btn{display:none}
+  .hero .wrap,.visit .wrap{grid-template-columns:1fr}
+  .tabs,.rev-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .t4{grid-column:span 2}
+  .sec-head{flex-direction:column;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Site de demonstração feito por Vitor · não é o site oficial da Bäcker Haus</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#b5652b"/><path d="M9 23c0-7 5-11 11-11s11 4 11 11c0 2-1 3-3 3H12c-2 0-3-1-3-3z" fill="#f8e3c4"/><path d="M15 15l2 6M20 13v7M25 15l-2 6" stroke="#b5652b" stroke-width="2" stroke-linecap="round"/></svg>
+      Bäcker Haus
+    </a>
+    <ul>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#fotos">Fotos</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#visite">Horário e endereço</a></li>
+    </ul>
+    <a class="btn" href="https://wa.me/554733262378?text=Ol%C3%A1%2C%20vim%20pelo%20site!" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Padaria e Confeitaria · Blumenau, SC</div>
+      <h1>Pão quentinho e cuca <em>do jeito alemão</em>, todo dia.</h1>
+      <p class="lead">Pães artesanais, folhados, cucas e doces feitos na casa, no bairro Velha. Passe para um café ou encomende pelo WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/554733262378?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda!" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+          Fazer encomenda
+        </a>
+        <a class="btn ghost" href="#cardapio">Ver cardápio</a>
+      </div>
+      <div class="rating"><span class="stars">★★★★★</span> <b style="color:var(--ink)">4,4</b> no Google · 393 avaliações</div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 400" width="88%">
+        <ellipse cx="200" cy="318" rx="160" ry="22" fill="#e6d3b5"/>
+        <!-- pão -->
+        <path d="M70 250c0-70 60-112 130-112s130 42 130 112c0 26-14 40-40 40H110c-26 0-40-14-40-40z" fill="#c9773a"/>
+        <path d="M86 246c0-58 52-94 114-94s114 36 114 94" fill="none" stroke="#a65a24" stroke-width="5"/>
+        <path d="M140 170l22 40M200 158v48M260 170l-22 40" stroke="#f4cf98" stroke-width="10" stroke-linecap="round"/>
+        <!-- trigo -->
+        <g stroke="#b5652b" stroke-width="4" fill="#e7b46b" stroke-linecap="round">
+          <path d="M70 140L100 60" fill="none"/>
+          <ellipse cx="92" cy="80" rx="7" ry="13" transform="rotate(20 92 80)"/>
+          <ellipse cx="84" cy="100" rx="7" ry="13" transform="rotate(20 84 100)"/>
+          <ellipse cx="102" cy="96" rx="7" ry="13" transform="rotate(60 102 96)"/>
+          <ellipse cx="96" cy="116" rx="7" ry="13" transform="rotate(60 96 116)"/>
+        </g>
+      </svg>
+      <div class="badge"><b>Desde cedo</b>Abrimos às 6h30 de segunda a sexta</div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cardápio</h2>
+      <p>Uma amostra do que sai do forno. Os itens mudam conforme o dia, então vale perguntar no WhatsApp.</p>
+    </div>
+    <div class="tabs">
+      <div class="cat">
+        <h3>Pães</h3>
+        <div class="item"><div><b>Pão francês</b><small>Crocante, várias fornadas por dia</small></div><span class="price">R$ 16/kg</span></div>
+        <div class="item"><div><b>Pão alemão integral</b><small>Com grãos e centeio</small></div><span class="price">R$ 18</span></div>
+        <div class="item"><div><b>Pão de fermentação natural</b><small>Casca firme, miolo macio</small></div><span class="price">R$ 22</span></div>
+        <div class="item"><div><b>Pão na chapa</b><small>Com manteiga, para o café</small></div><span class="price">R$ 7</span></div>
+      </div>
+      <div class="cat">
+        <h3>Cucas e doces</h3>
+        <div class="item"><div><b>Cuca de banana</b><small>A clássica com farofa doce</small></div><span class="price">R$ 28</span></div>
+        <div class="item"><div><b>Cuca de uva</b><small>Receita de família</small></div><span class="price">R$ 30</span></div>
+        <div class="item"><div><b>Folhado de coco</b><small>O preferido dos clientes</small></div><span class="price">R$ 9</span></div>
+        <div class="item"><div><b>Bolo cremoso com bombom</b><small>Fatia</small></div><span class="price">R$ 14</span></div>
+      </div>
+      <div class="cat">
+        <h3>Salgados e café</h3>
+        <div class="item"><div><b>Croissant</b><small>Simples ou recheado</small></div><span class="price">R$ 10</span></div>
+        <div class="item"><div><b>Folhado de frango</b><small>Massa amanteigada</small></div><span class="price">R$ 9</span></div>
+        <div class="item"><div><b>Café passado</b><small>Xícara</small></div><span class="price">R$ 5</span></div>
+        <div class="item"><div><b>Cappuccino</b><small>Com canela</small></div><span class="price">R$ 9</span></div>
+      </div>
+    </div>
+    <p class="note">Preços de exemplo, só para demonstração.</p>
+  </div>
+</section>
+
+<section id="fotos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Feito aqui, todo dia</h2>
+      <p>Aqui entram as fotos de verdade da padaria: vitrine, fornadas e o salão.</p>
+    </div>
+    <div class="gallery">
+      <div class="tile big t1">
+        <svg viewBox="0 0 200 200"><ellipse cx="100" cy="150" rx="80" ry="12" fill="#d9bf96"/><path d="M30 120c0-38 32-62 70-62s70 24 70 62c0 14-8 22-22 22H52c-14 0-22-8-22-22z" fill="#c9773a"/><path d="M70 82l12 22M100 76v26M130 82l-12 22" stroke="#f4cf98" stroke-width="7" stroke-linecap="round"/></svg>
+        <span>Pães artesanais</span>
+      </div>
+      <div class="tile t2">
+        <svg viewBox="0 0 200 140"><path d="M20 100C6 60 50 14 100 14s94 46 80 86c-12-16-30-26-46-24-12-22-56-22-68 0-16-2-34 8-46 24z" fill="#e2a050"/><path d="M68 76c6-24 18-40 32-46M132 76c-6-24-18-40-32-46" stroke="#b8732e" stroke-width="5" fill="none"/></svg>
+        <span>Croissants</span>
+      </div>
+      <div class="tile t3">
+        <svg viewBox="0 0 200 140"><rect x="20" y="50" width="160" height="60" rx="10" fill="#e9b26a"/><rect x="20" y="40" width="160" height="22" rx="10" fill="#f6e1b8"/><g fill="#d7a24a"><circle cx="45" cy="45" r="7"/><circle cx="75" cy="42" r="6"/><circle cx="105" cy="46" r="7"/><circle cx="135" cy="42" r="6"/><circle cx="160" cy="46" r="6"/></g></svg>
+        <span>Cucas</span>
+      </div>
+      <div class="tile t4">
+        <svg viewBox="0 0 200 160"><path d="M50 50h90v60c0 22-18 36-45 36s-45-14-45-36z" fill="#fffaf2" stroke="#2f5d3a" stroke-width="6"/><path d="M140 66h12c12 0 12 30 0 30h-12" fill="none" stroke="#2f5d3a" stroke-width="6"/><path d="M80 20c-6 8 6 12 0 22M100 16c-6 8 6 12 0 22M120 20c-6 8 6 12 0 22" stroke="#8aa58f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        <span>Café</span>
+      </div>
+      <div class="tile big t5" style="grid-column:span 2;grid-row:span 1">
+        <svg viewBox="0 0 300 120" style="width:55%"><g fill="#e2a050" stroke="#b8732e" stroke-width="4"><rect x="20" y="40" width="70" height="50" rx="8"/><rect x="115" y="40" width="70" height="50" rx="8"/><rect x="210" y="40" width="70" height="50" rx="8"/></g><g fill="#fff4dc"><circle cx="55" cy="65" r="12"/><circle cx="150" cy="65" r="12"/><circle cx="245" cy="65" r="12"/></g></svg>
+        <span>Folhados</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Quem prova, volta</h2>
+      <p>Nota 4,4 no Google com 393 avaliações. O que os clientes mais elogiam:</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev"><span class="stars">★★★★★</span><p>“O folhado de coco é o melhor da cidade. Sempre fresquinho.”</p><small>Elogio frequente nas avaliações</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>“Pães de qualidade e muita opção doce e salgada.”</p><small>Elogio frequente nas avaliações</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>“Os donos são muito simpáticos e o lugar é aconchegante.”</p><small>Elogio frequente nas avaliações</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visite">
+  <div class="wrap">
+    <div class="card">
+      <h3>Horário de funcionamento</h3>
+      <ul class="hours" id="hours">
+        <li data-d="1"><span>Segunda a sexta</span><span>6h30 às 21h</span></li>
+        <li data-d="6"><span>Sábado</span><span>7h às 21h</span></li>
+        <li data-d="0"><span>Domingo</span><span>7h30 às 19h</span></li>
+      </ul>
+      <h3>Endereço</h3>
+      <p class="addr">R. Gov. Jorge Lacerda, 1182 · Velha<br>Blumenau, SC · 89045-001<br>Telefone (47) 3326-2378</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=R.+Gov.+Jorge+Lacerda,+1182+-+Velha,+Blumenau+-+SC" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn ghost" href="https://instagram.com/backerhauspadaria" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+        <rect width="600" height="420" fill="#ece5d6"/>
+        <g stroke="#fffaf2" stroke-width="18" fill="none">
+          <path d="M-20 260 C150 230 300 250 620 200"/>
+          <path d="M180 -20 L230 440"/>
+          <path d="M420 -20 L380 440"/>
+        </g>
+        <path d="M-20 330 C200 300 360 340 620 300" stroke="#bcd3e0" stroke-width="26" fill="none"/>
+        <g fill="#dfe6d6"><rect x="40" y="40" width="110" height="80" rx="10"/><rect x="460" y="60" width="110" height="100" rx="10"/><rect x="260" y="40" width="100" height="70" rx="10"/></g>
+        <text x="250" y="238" font-family="Inter,sans-serif" font-size="14" fill="#8a7663" transform="rotate(-4 250 238)">R. Gov. Jorge Lacerda</text>
+        <g transform="translate(300 180)"><path d="M0 0c-18-22-30-36-30-52a30 30 0 0 1 60 0c0 16-12 30-30 52z" fill="#b5652b"/><circle cx="0" cy="-52" r="11" fill="#fff"/></g>
+        <rect x="222" y="196" width="156" height="34" rx="17" fill="#2b1d14"/>
+        <text x="300" y="218" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#fff">Bäcker Haus</text>
+      </svg>
+      <iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=R.+Gov.+Jorge+Lacerda,+1182+-+Velha,+Blumenau+-+SC&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <h2>Encomende sua cuca para o fim de semana</h2>
+    <p>Mande uma mensagem e a gente separa pra você.</p>
+    <a class="btn" href="https://wa.me/554733262378?text=Ol%C3%A1%2C%20quero%20encomendar%20uma%20cuca!" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Bäcker Haus Padaria e Confeitaria · Blumenau, SC</span>
+    <span>Site de demonstração criado por Vitor · Quer um site assim? Fale comigo.</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/554733262378" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+  var d=new Date().getDay(), key = d===0?'0':d===6?'6':'1';
+  var li=document.querySelector('#hours li[data-d="'+key+'"]'); if(li) li.classList.add('today');
+</script>
+</body>
+</html>
