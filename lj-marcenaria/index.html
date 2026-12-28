@@ -47,7 +47,6 @@ nav ul a:hover,nav ul a[aria-current]{color:var(--gold-soft);border-color:var(--
 .hero-copy small::after{content:"";width:96px;height:1px;background:var(--gold)}
 .hero h1{font-size:clamp(40px,5vw,66px);margin:18px 0 20px}
 .hero p{font-size:19px;max-width:27em;color:#eee6d5}
-.nota{display:flex;align-items:center;gap:10px;margin-top:24px;color:var(--gold-soft)}.nota svg{width:22px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 
 .orbit{position:relative;width:min(1060px,100% - 48px);height:790px;margin:-36px auto 0;z-index:4}
@@ -181,7 +180,6 @@ a.addEventListener("click",fim);addEventListener("keydown",fim,{once:true});
       <h1>O móvel certo para o seu espaço.</h1>
       <p>Cozinhas, quartos, salas e espaços comerciais feitos na medida do seu ambiente e do jeito que você usa, em Blumenau e região.</p>
       <div class="ctas"><a class="btn gold" href="#ambientes">Ver ambientes</a><a class="btn line" href="#orcamento">Pedir orçamento</a></div>
-      <div class="nota"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.4 9.5l6.7-.9z"/></svg><span></span></div>
     </div>
   </div>
 </header>
@@ -240,7 +238,6 @@ const EMPRESA = {
   telefone: "(47) 98917-9720",   // como aparece escrito no site. Ex.: (47) 99999-9999
   atende: "Blumenau e região",
   endereco: "R. Isabel de Souza Marciano, 367, Velha Central, Blumenau - SC",
-  nota: "Nota 5,0 no Google, em 9 avaliações",   // ficha do Google em 28/12/2026; atualizar
   horario: "Consulte pelo WhatsApp",   // WhatsApp e Google divergem; confirmar com o dono
   instagram: ""   // sem o @
 };
@@ -300,7 +297,6 @@ $(".tabs").addEventListener("keydown",e=>{
   const a=[...document.querySelectorAll(".tab")],x=a[(a.indexOf(document.activeElement)+d+a.length)%a.length];x.focus();abrir(x.dataset.tab)});
 abrir("Cozinha");
 
-EMPRESA.nota?$(".nota span").textContent=EMPRESA.nota:$(".nota").remove();
 const linhas=[["WhatsApp",EMPRESA.telefone,`https://wa.me/${EMPRESA.whatsapp}`],["Endereço",EMPRESA.endereco,"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Marcenaria L.J, "+EMPRESA.endereco)],["Onde atende",EMPRESA.atende],["Horário",EMPRESA.horario],["Instagram",EMPRESA.instagram&&"@"+EMPRESA.instagram,`https://instagram.com/${EMPRESA.instagram}`]];
 $(".info").innerHTML=linhas.filter(l=>l[1]).map(([k,v,u])=>`<div><dt>${k}</dt><dd>${u?`<a href="${u}" target="_blank" rel="noopener">${v}</a>`:v}</dd></div>`).join("");
 
