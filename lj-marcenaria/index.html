@@ -120,6 +120,20 @@ footer>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 @keyframes surge{from{opacity:0}to{opacity:1}}
 @keyframes sobe{to{transform:translateY(-114vh)}}
 
+/* movimento ao rolar: só entra quando o script liga a classe .mexe */
+main{position:relative;overflow-x:clip}
+.orbit,.amb{isolation:isolate}
+.peca{position:absolute;z-index:-1;pointer-events:none;height:auto;object-fit:contain}
+.mexe .hero-img,.mexe .hero-arc,.mexe .hero-copy,.mexe .orb,.mexe .peca,.mexe .side img,.mexe .quote{will-change:transform}
+.mexe .quote .side{overflow:hidden}.mexe .quote .side img{inset:-15% 0;height:130%}
+.mexe .vem{opacity:0;translate:0 56px;transition:opacity .7s,translate .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.mexe .vem.chegou{opacity:1;translate:none}
+.mexe .tab,.mexe .card{opacity:0}
+.mexe .tabs.chegou .tab{animation:lado .7s calc(var(--i)*100ms) cubic-bezier(.2,.8,.2,1) both}
+.mexe .panel.chegou .card{animation:carta .65s calc(var(--i)*90ms) cubic-bezier(.2,.8,.2,1) both}
+@keyframes lado{from{opacity:0;translate:-90px 0}to{opacity:1;translate:none}}
+@keyframes carta{from{opacity:0;translate:0 70px;rotate:3deg}to{opacity:1;translate:none;rotate:none}}
+
 @media(max-width:1080px){
  .amb{grid-template-columns:1fr;gap:44px}.amb::before,.amb>.dia{display:none}
  .tabs{grid-template-columns:1fr 1fr}
@@ -144,6 +158,7 @@ footer>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
  .quote{grid-template-columns:1fr;border-width:3px;border-radius:26px}.quote .side{min-height:240px}form{padding:28px 20px}form h2{font-size:34px}
  footer{padding-top:170px}.copy::before,.copy::after{display:none}.copy{justify-content:center}
 }
+@media(max-width:1080px){.orbit .peca{display:none}.orbit .peca.solta{display:block;left:auto!important;right:-54px!important;top:130px!important;width:96px!important}}
 @media(max-width:400px){.two{grid-template-columns:1fr;gap:0}.tab{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -186,14 +201,16 @@ a.addEventListener("click",fim);addEventListener("keydown",fim,{once:true});
 
 <main>
 <section class="orbit" id="projetos">
+  <img class="peca solta" src="img/pecas/macete.webp" alt="" style="width:150px;left:calc(50% - 47vw);top:60px" data-v="-0.32" data-r="0.1"><img class="peca" src="img/pecas/tabuas.webp" alt="" style="width:230px;left:calc(50% + 47vw - 215px);top:10px" data-v="0.22" data-r="-0.05"><img class="peca" src="img/pecas/formao.webp" alt="" style="width:30px;left:calc(50% - 43vw);top:560px" data-v="0.3" data-r="0.16"><img class="peca" src="img/pecas/cadeira.webp" alt="" style="width:150px;left:calc(50% + 47vw - 160px);top:560px" data-v="-0.24" data-r="-0.04">
   <div class="ring"></div><div class="dia" style="left:9%;top:46.5%"></div><div class="dia" style="left:91%;top:46.5%"></div>
   <h2><span>Móveis</span> sob medida</h2>
 </section>
 
 <section class="wrap amb" id="ambientes">
+  <img class="peca" src="img/pecas/tabuas.webp" alt="" style="width:250px;right:-60px;bottom:-40px" data-v="-0.28" data-r="0.06">
   <div class="dia"></div>
-  <div><h2>Ambientes</h2><div class="tabs" role="tablist" aria-label="Ambientes"></div></div>
-  <div class="panel" role="tabpanel" id="painel" aria-live="polite"><h3></h3><p></p><div class="cards"></div></div>
+  <div><h2 class="vem">Ambientes</h2><div class="tabs" role="tablist" aria-label="Ambientes"></div></div>
+  <div class="panel" role="tabpanel" id="painel" aria-live="polite"><h3 class="vem"></h3><p class="vem"></p><div class="cards"></div></div>
 </section>
 
 <section class="wrap" id="orcamento">
@@ -223,7 +240,7 @@ a.addEventListener("click",fim);addEventListener("keydown",fim,{once:true});
   <svg viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#17301a" stroke="#e0b45c" stroke-width="5" d="M-10 30C200 40 420 120 720 118C1000 116 1230 40 1450 62V520H-10Z"/></svg>
   <div class="wrap">
     <div class="foot">
-      <a class="logo" href="#inicio"><b>L.J.</b><span>Montagem e Marcenaria Sob Medida</span></a>
+      <a class="logo vem" href="#inicio"><b>L.J.</b><span>Montagem e Marcenaria Sob Medida</span></a>
       <dl class="info"></dl>
     </div>
     <p class="copy">© 2026 L.J. Montagem e Marcenaria Sob Medida. Imagens ilustrativas.</p>
@@ -272,12 +289,12 @@ const mais='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
       ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
 $("#projetos").insertAdjacentHTML("beforeend",DESTAQUES.map(([n,f])=>`<article class="orb"><div class="pic"><img src="${foto(f)}" alt=""></div><button class="add" data-item="${n}" aria-label="Adicionar ${n} ao orçamento">${mais}</button><h3>${n}</h3><p>Sob orçamento</p></article>`).join(""));
-$(".tabs").innerHTML=Object.entries(AMBIENTES).map(([n,[f]])=>`<button class="tab" role="tab" aria-controls="painel" data-tab="${n}"><img src="${foto(f)}" alt="">${n}<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button>`).join("");
+$(".tabs").innerHTML=Object.entries(AMBIENTES).map(([n,[f]],i)=>`<button class="tab" style="--i:${i}" role="tab" aria-controls="painel" data-tab="${n}"><img src="${foto(f)}" alt="">${n}<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button>`).join("");
 function abrir(n){
   const [,frase,itens]=AMBIENTES[n];
   document.querySelectorAll(".tab").forEach(t=>{const s=t.dataset.tab===n;t.setAttribute("aria-selected",s);t.tabIndex=s?0:-1});
   $(".panel h3").textContent=n;$(".panel>p").textContent=frase;
-  $(".cards").innerHTML=itens.map(([f,t,d])=>`<article class="card"><img src="${foto(f)}" alt="${t.toLowerCase()}"><h4>${t}</h4><p>${d}</p><button data-item="${t}">Adicionar</button></article>`).join("");
+  $(".cards").innerHTML=itens.map(([f,t,d],i)=>`<article class="card" style="--i:${i}"><img src="${foto(f)}" alt="${t.toLowerCase()}"><h4>${t}</h4><p>${d}</p><button data-item="${t}">Adicionar</button></article>`).join("");
   pintar();
 }
 function pintar(){
@@ -298,7 +315,7 @@ $(".tabs").addEventListener("keydown",e=>{
 abrir("Cozinha");
 
 const linhas=[["WhatsApp",EMPRESA.telefone,`https://wa.me/${EMPRESA.whatsapp}`],["Endereço",EMPRESA.endereco,"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Marcenaria L.J, "+EMPRESA.endereco)],["Onde atende",EMPRESA.atende],["Horário",EMPRESA.horario],["Instagram",EMPRESA.instagram&&"@"+EMPRESA.instagram,`https://instagram.com/${EMPRESA.instagram}`]];
-$(".info").innerHTML=linhas.filter(l=>l[1]).map(([k,v,u])=>`<div><dt>${k}</dt><dd>${u?`<a href="${u}" target="_blank" rel="noopener">${v}</a>`:v}</dd></div>`).join("");
+$(".info").innerHTML=linhas.filter(l=>l[1]).map(([k,v,u],i)=>`<div class="vem" style="--i:${i+1}"><dt>${k}</dt><dd>${u?`<a href="${u}" target="_blank" rel="noopener">${v}</a>`:v}</dd></div>`).join("");
 
 $("#form").addEventListener("submit",e=>{
   e.preventDefault();const d=new FormData(e.target);
@@ -306,6 +323,62 @@ $("#form").addEventListener("submit",e=>{
   const m=[`Olá! Meu nome é ${d.get("nome")} e quero um orçamento.`,`Ambiente: ${d.get("ambiente")}`,d.get("bairro")&&`Bairro: ${d.get("bairro")}`,`Medidas: ${d.get("medidas")}`,lista.size&&`Itens: ${[...lista].join(", ")}`,d.get("msg")].filter(Boolean).join("\n");
   window.open(`https://wa.me/${EMPRESA.whatsapp}?text=${encodeURIComponent(m)}`,"_blank","noopener");
 });
+/* MOVIMENTO: parallax ao rolar e ao mexer o mouse. Só transform e opacity, para rodar liso no celular. */
+(()=>{
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
+  const q=s=>[...document.querySelectorAll(s)],lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),suave=x=>1-(1-x)**3;
+  document.documentElement.classList.add("mexe");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("chegou");io.unobserve(e.target)}}),{threshold:.12});
+  q(".vem,.tabs,.panel").forEach(e=>io.observe(e));
+  const hero=$(".hero"),fundo=$(".hero-img"),arco=$(".hero-arc"),texto=$(".hero-copy"),orbita=$(".orbit"),anel=$(".ring"),titulo=$(".orbit h2"),
+        orbs=q(".orb"),dias=q(".orbit .dia"),pecas=q(".peca"),orc=$("#orcamento"),caixa=$(".quote"),foto2=$(".side img");
+  let vh,hh,oy,oh,qy,qh,larga,pos=[],pp=[],y=scrollY,mx=0,my=0,tx=0,ty=0,rodando=false;
+  const topo=e=>{let t=0;for(;e;e=e.offsetParent)t+=e.offsetTop;return t};
+  function medir(){
+    vh=innerHeight;hh=hero.offsetHeight;larga=innerWidth>1080;
+    oy=topo(orbita);oh=orbita.offsetHeight;qy=topo(orc);qh=orc.offsetHeight;
+    const cx=orbita.offsetWidth/2,cy=oh*.47;
+    pos=orbs.map(o=>({x:cx-(o.offsetLeft+o.offsetWidth/2),y:cy-(o.offsetTop+o.offsetHeight/2),t:oy+o.offsetTop,lado:o.offsetLeft+o.offsetWidth/2<cx?-1:1}));
+    pp=pecas.map(p=>topo(p)+p.offsetHeight/2);
+    pedir();
+  }
+  function pintarQuadro(){
+    const alvo=scrollY;y+=(alvo-y)*.16;mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+    const parou=Math.abs(alvo-y)<.3&&Math.abs(tx-mx)<.002&&Math.abs(ty-my)<.002;if(parou)y=alvo;
+    if(y<hh+40){
+      const s=Math.max(0,y);
+      fundo.style.transform=`translate3d(${mx*-16}px,${s*.4+my*-10}px,0) scale(${1.06+s/hh*.12})`;
+      arco.style.transform=`translate3d(${mx*26}px,${s*-.18+my*18}px,0) scale(${1+s/hh*.18})`;
+      texto.style.transform=`translate3d(0,${s*.24}px,0)`;texto.style.opacity=lim(1.25-s/hh*1.7);
+    }
+    if(y+vh>oy-60&&y<oy+oh+60){
+      if(larga){
+        const p=lim((vh*.85-(oy-y))/(vh*.8)),e=suave(p),f=1-e;
+        orbs.forEach((o,i)=>{const c=pos[i],a=f*1.1,x=c.x*f,z=c.y*f;
+          o.style.transform=`translate3d(${x*Math.cos(a)-z*Math.sin(a)}px,${x*Math.sin(a)+z*Math.cos(a)}px,0) scale(${.45+.55*e})`});
+        anel.style.transform=`scale(${.35+.65*e}) rotate(${f*-50}deg)`;anel.style.opacity=e;
+        dias.forEach(d=>d.style.opacity=lim((p-.8)*5));
+        titulo.style.opacity=lim((p-.45)*2.4);titulo.style.scale=.8+.2*lim((p-.45)*2);
+      }else{
+        orbs.forEach((o,i)=>{const c=pos[i],f=1-suave(lim((vh-(c.t-y))/(vh*.42)));
+          o.style.transform=`translate3d(${c.lado*f*110}px,${f*50}px,0) rotate(${c.lado*f*16}deg) scale(${1-f*.35})`});
+        anel.style.cssText="";titulo.style.opacity=titulo.style.scale="";
+      }
+    }
+    pecas.forEach((p,i)=>{const d=pp[i]-(y+vh/2);if(Math.abs(d)<vh*1.3){
+      const v=+p.dataset.v;p.style.transform=`translate3d(${mx*v*70}px,${d*v+my*v*50}px,0) rotate(${d*p.dataset.r}deg)`}});
+    if(y+vh>qy-40&&y<qy+qh+40){
+      const e=suave(lim((vh-(qy-y))/(vh*.6)));
+      caixa.style.transform=e<1?`translate3d(0,${(1-e)*90}px,0) scale(${.88+.12*e})`:"none";
+      foto2.style.transform=`translate3d(0,${lim((qy+qh/2-(y+vh/2))/vh,-1,1)*-11}%,0)`;
+    }
+    if(parou)rodando=false;else requestAnimationFrame(pintarQuadro);
+  }
+  function pedir(){if(!rodando){rodando=true;requestAnimationFrame(pintarQuadro)}}
+  addEventListener("scroll",pedir,{passive:true});addEventListener("resize",medir);addEventListener("load",medir);
+  if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;pedir()},{passive:true});
+  new ResizeObserver(medir).observe(document.body);medir();
+})();
 </script>
 </body>
 </html>
