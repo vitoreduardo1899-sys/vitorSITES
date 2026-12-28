@@ -104,6 +104,24 @@ footer>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .copy{display:flex;align-items:center;gap:24px;margin-top:44px;font-size:15px;text-align:center}
 .copy::before,.copy::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.6}
 
+
+/* abertura: cadeira montada peça por peça */
+#abertura{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;background:var(--green);visibility:hidden}
+#abertura::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:12vh;background:var(--green);border-radius:0 0 50% 50%/0 0 100% 100%}
+.cadeira{position:relative;width:min(82vw,54vh,460px);aspect-ratio:560/680}
+.cadeira img{position:absolute;inset:0;opacity:0}
+.cadeira img:last-child{mask:radial-gradient(ellipse 50% 54% at 48% 50%,#000 78%,transparent);-webkit-mask:radial-gradient(ellipse 50% 54% at 48% 50%,#000 78%,transparent)}
+#abertura p{font:400 34px/1 var(--serif);color:var(--gold-soft);margin-top:14px;opacity:0;text-align:center}
+#abertura p span{display:block;font-size:16px;color:#fff;margin-top:8px}
+.abrindo{overflow:hidden}
+.abrindo #abertura{visibility:visible;animation:sobe .6s 1.85s cubic-bezier(.7,0,.2,1) forwards}
+.abrindo .cadeira img{animation:encaixa .38s calc(var(--t)*1s) cubic-bezier(.3,1.35,.5,1) both}
+.abrindo .cadeira img:last-child{animation:surge .2s 1.38s linear both}
+.abrindo #abertura p{animation:surge .3s 1.3s ease-out both}
+@keyframes encaixa{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}35%{opacity:1}to{opacity:1;transform:none}}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+@keyframes sobe{to{transform:translateY(-114vh)}}
+
 @media(max-width:1080px){
  .amb{grid-template-columns:1fr;gap:44px}.amb::before,.amb>.dia{display:none}
  .tabs{grid-template-columns:1fr 1fr}
@@ -133,6 +151,20 @@ footer>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 </style>
 </head>
 <body>
+<div id="abertura" aria-hidden="true"><div class="cadeira"><img src="img/cadeira/postE.webp" alt="" style="--t:0.05;--x:-60%;--y:-20%;--r:-28deg"><img src="img/cadeira/postD.webp" alt="" style="--t:0.15;--x:60%;--y:-20%;--r:28deg"><img src="img/cadeira/encosto.webp" alt="" style="--t:1.0;--x:4%;--y:-75%;--r:-8deg"><img src="img/cadeira/quadro.webp" alt="" style="--t:0.5;--x:-70%;--y:12%;--r:-10deg"><img src="img/cadeira/pernaE.webp" alt="" style="--t:0.28;--x:-55%;--y:40%;--r:24deg"><img src="img/cadeira/pernaD.webp" alt="" style="--t:0.38;--x:55%;--y:40%;--r:-24deg"><img src="img/cadeira/assento.webp" alt="" style="--t:0.76;--x:0%;--y:-80%;--r:9deg"><img src="img/cadeira/inteira.webp" alt=""></div><p>L.J.<span>Montagem e Marcenaria Sob Medida</span></p></div>
+<script>
+/* Toca uma vez a cada visita à página. Toque ou tecla pula. Sem animação se o aparelho pede menos movimento. */
+(()=>{const h=document.documentElement,a=document.getElementById("abertura"),fim=()=>{h.classList.remove("abrindo");a.remove()};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches||location.hash)return a.remove();
+a.style.visibility="visible";
+const pronto=Promise.all([...a.querySelectorAll("img")].map(i=>i.decode()));
+Promise.race([pronto.then(()=>1,()=>0),new Promise(r=>setTimeout(r,1500,0))]).then(ok=>{
+  if(!ok||!a.isConnected)return fim();
+  a.style.visibility="";h.classList.add("abrindo");
+  a.addEventListener("animationend",e=>{if(e.target===a)fim()});setTimeout(fim,3200)});
+a.addEventListener("click",fim);addEventListener("keydown",fim,{once:true});
+})();
+</script>
 <header class="hero" id="inicio">
   <div class="hero-img"><img src="img/cozinha0.webp" alt="Cozinha sob medida com armários de madeira, ilha ripada e parede verde"></div>
   <div class="hero-arc"></div>
