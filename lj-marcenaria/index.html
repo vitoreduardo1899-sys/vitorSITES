@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L.J · Marcenaria sob medida em Blumenau</title>
+<meta name="description" content="Montagem e marcenaria sob medida em Blumenau e região: cozinhas, guarda-roupas, painéis, escritórios e espaços comerciais. Peça seu orçamento.">
+<style>
+@font-face{font-family:Gilda;src:url(fonts/gilda.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:400;src:url(fonts/outfit-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:500;src:url(fonts/outfit-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:600;src:url(fonts/outfit-600.woff2) format("woff2");font-display:swap}
+:root{--green:#17301a;--green-2:#0f2312;--cream:#fdf1df;--paper:#fff8ec;--gold:#e0b45c;--gold-soft:#f4d695;--rust:#a8471c;--ink:#1c2a1c;--muted:#566052;--serif:Gilda,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:24px}
+body{font:400 17px/1.55 Outfit,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:balance}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:500;transition:background .2s,color .2s}
+.btn.gold{background:var(--gold-soft);color:var(--green)}.btn.gold:hover{background:var(--gold)}
+.btn.line{border:1.5px solid var(--gold);color:var(--gold-soft)}.btn.line:hover{background:var(--gold-soft);color:var(--green)}
+.dia{position:absolute;width:15px;height:15px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+
+.hero{position:relative;background:var(--green);color:#fff;overflow:hidden}
+.hero-img{position:absolute;inset:0 0 0 auto;width:66%;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,18,.86),rgba(15,35,18,.1) 26%),linear-gradient(90deg,var(--green) 30%,rgba(23,48,26,.35) 60%,transparent 78%)}
+.hero-arc{position:absolute;z-index:1;right:-60px;top:112px;width:62%;height:760px;border:1.5px solid var(--gold);border-radius:50%;-webkit-mask:linear-gradient(#000 38%,transparent 62%);mask:linear-gradient(#000 38%,transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:3}
+.hero .wave{position:absolute;z-index:2;left:0;bottom:-1px;width:100%;height:150px;display:block}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0}
+.logo{font-family:var(--serif);line-height:1;color:#fff}
+.logo b{display:block;color:var(--gold-soft);font-weight:400;font-size:38px;letter-spacing:.03em}
+.logo span{display:block;font-size:15px;margin-top:5px}
+nav ul{display:flex;gap:36px;list-style:none;font-size:16px}
+nav ul a{padding:8px 0;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a[aria-current]{color:var(--gold-soft);border-color:var(--gold)}
+.list-btn{position:relative;display:grid;place-items:center;width:48px;height:48px;color:var(--gold-soft)}
+.list-btn svg{width:30px}
+.list-btn i{position:absolute;top:0;right:0;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--gold-soft);color:var(--green);font:600 13px/21px Outfit;text-align:center}
+.hero-copy{padding:64px 0 250px;max-width:560px}
+.hero-copy small{display:flex;align-items:center;gap:16px;font:400 19px var(--serif);color:var(--gold-soft)}
+.hero-copy small::after{content:"";width:96px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(40px,5vw,66px);margin:18px 0 20px}
+.hero p{font-size:19px;max-width:27em;color:#eee6d5}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+.orbit{position:relative;width:min(1060px,100% - 48px);height:790px;margin:-36px auto 0;z-index:4}
+.ring{position:absolute;left:9%;right:9%;top:88px;bottom:128px;border:1.5px solid var(--gold);border-radius:50%}
+.orbit h2{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;font-size:52px;color:var(--green);width:300px}
+.orbit h2 span{display:block;font-size:36px}
+.orb{position:absolute;width:216px;margin-left:-108px;text-align:center;background:var(--cream);border-radius:110px 110px 30px 30px;padding:10px 10px 8px}
+.orb .pic{width:172px;height:172px;margin:0 auto 10px;border-radius:50%;overflow:hidden;box-shadow:0 10px 24px rgba(60,35,10,.25)}
+.orb h3{font:500 18px/1.3 Outfit}.orb p{color:var(--muted);font-size:16px}
+.add{position:absolute;right:18px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--green);display:grid;place-items:center;box-shadow:0 3px 10px rgba(60,35,10,.22);transition:background .2s}
+.add svg{width:20px}.add:hover{background:var(--gold-soft)}.add[aria-pressed=true]{background:var(--green);color:var(--gold-soft)}
+.orb:nth-of-type(1){left:50%;top:0}.orb:nth-of-type(2){left:83%;top:112px}.orb:nth-of-type(3){left:83%;top:412px}.orb:nth-of-type(4){left:50%;top:530px}.orb:nth-of-type(5){left:17%;top:412px}.orb:nth-of-type(6){left:17%;top:112px}
+
+.amb{display:grid;grid-template-columns:340px 1fr;gap:88px;padding:72px 0 88px;position:relative}
+.amb::before{content:"";position:absolute;left:384px;top:72px;bottom:88px;width:1px;background:var(--gold)}
+.amb>.dia{left:384px;top:50%}
+.amb h2{font-size:32px;color:var(--green);margin-bottom:22px}
+.tabs{display:grid;gap:14px}
+.tab{display:flex;align-items:center;gap:22px;width:100%;height:92px;border-radius:99px;background:var(--green);color:#fff;font-size:19px;font-weight:500;text-align:left;padding-right:28px;transition:background .2s}
+.tab img{width:92px;height:92px;border-radius:50%;border:3px solid var(--cream);flex:none}
+.tab svg{width:12px;margin-left:auto;color:var(--gold-soft)}
+.tab:hover{background:#24482a}
+.tab[aria-selected=true]{background:var(--gold-soft);color:var(--green)}.tab[aria-selected=true] svg{color:var(--green)}
+.panel h3{font-size:46px;color:var(--green)}
+.panel>p{font:400 24px/1.3 var(--serif);color:var(--rust);margin:6px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{display:flex;flex-direction:column;border:1.5px solid var(--gold);border-radius:20px;padding:10px;text-align:center;background:var(--paper)}
+.card img{aspect-ratio:1;height:auto;border-radius:12px}
+.card h4{font:500 17px/1.3 Outfit;margin:14px 4px 4px}
+.card p{font-size:15px;color:var(--muted);line-height:1.4;margin:0 2px 14px}
+.card button{margin-top:auto;min-height:46px;border-radius:99px;background:var(--gold-soft);font-size:15px;font-weight:500}
+.card button:hover{background:var(--gold)}.card button[aria-pressed=true]{background:var(--green);color:var(--gold-soft)}
+
+.quote{display:grid;grid-template-columns:1fr 1fr;border:5px solid var(--gold);border-radius:36px;overflow:hidden;background:var(--paper)}
+.quote .side{position:relative;min-height:520px}.quote .side img{position:absolute;inset:0}
+form{padding:44px}
+form h2{font-size:42px;color:var(--green)}
+form>p{margin:10px 0 22px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:12px 14px;font:400 16px Outfit;color:var(--ink);background:#fff;border:1px solid #cdbb98;border-radius:12px}
+textarea{min-height:92px;resize:vertical}
+#lista{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;list-style:none}
+#lista button{min-height:38px;padding:0 14px;border-radius:99px;background:var(--gold-soft);font-size:15px}
+form .btn{width:100%;background:var(--green);color:#fff}form .btn:hover{background:#24482a}
+#aviso{margin-top:12px;font-size:15px;color:var(--rust);min-height:1.5em}
+
+footer{position:relative;margin-top:-70px;padding:210px 0 34px;color:#f3ead6}
+footer>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.foot{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;border-left:1px solid var(--gold);padding-left:48px}
+.info dt{color:var(--gold-soft);font-family:var(--serif);font-size:19px}.info dd{font-size:16px;overflow-wrap:anywhere}
+
+.copy{display:flex;align-items:center;gap:24px;margin-top:44px;font-size:15px;text-align:center}
+.copy::before,.copy::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.6}
+
+@media(max-width:1080px){
+ .amb{grid-template-columns:1fr;gap:44px}.amb::before,.amb>.dia{display:none}
+ .tabs{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ .foot{grid-template-columns:1fr;gap:32px}.info{border:0;padding:0;grid-template-columns:1fr 1fr}
+ .orbit{width:100%;height:auto;margin-top:12px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 12px}
+ .orbit h2{position:static;transform:none;grid-column:1/-1;width:auto;order:-1;font-size:44px}.orbit h2 span{display:inline;font-size:inherit}
+ .ring,.orbit .dia{display:none}.orb{position:relative;inset:auto!important;margin:0 auto;padding:0;width:100%;max-width:200px}
+}
+@media(max-width:760px){
+ body{font-size:16px}.wrap{width:calc(100% - 40px)}
+ nav{padding:18px 0}nav ul{display:none}.logo b{font-size:34px}
+ .hero-img{width:100%;inset:auto 0 0;height:56%;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+ .hero-img img{object-position:60% 50%}
+ .hero::after{background:linear-gradient(180deg,var(--green) 44%,transparent 66%)}
+ .hero-arc{display:none}.hero-copy{padding:28px 0 400px}.hero .wave{height:70px}
+ .hero-copy small{font-size:17px}.hero-copy small::after{display:none}.hero h1{font-size:42px}.hero p{font-size:18px}
+ .orbit{grid-template-columns:1fr 1fr;padding:0 20px}.orbit h2{font-size:38px}
+ .orb .pic{width:min(150px,38vw);height:min(150px,38vw)}.add{right:0;top:-4px}
+ .amb{padding:56px 0 64px}.tab{height:72px;font-size:17px;gap:12px;padding-right:16px}.tab img{width:72px;height:72px}.tab svg{display:none}
+ .panel h3{font-size:38px}.panel>p{font-size:21px}
+ .quote{grid-template-columns:1fr;border-width:3px;border-radius:26px}.quote .side{min-height:240px}form{padding:28px 20px}form h2{font-size:34px}
+ footer{padding-top:170px}.copy::before,.copy::after{display:none}.copy{justify-content:center}
+}
+@media(max-width:400px){.two{grid-template-columns:1fr;gap:0}.tab{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="inicio">
+  <div class="hero-img"><img src="img/cozinha0.webp" alt="Cozinha sob medida com armários de madeira, ilha ripada e parede verde"></div>
+  <div class="hero-arc"></div>
+  <svg class="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#fdf1df" d="M0 22C190 92 400 92 640 50C900 5 1190 30 1440 138V150H0Z"/></svg>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="logo" href="#inicio"><b>L.J.</b><span>Montagem e Marcenaria Sob Medida</span></a>
+      <ul><li><a href="#inicio" aria-current="page">Início</a></li><li><a href="#projetos">Móveis</a></li><li><a href="#ambientes">Ambientes</a></li><li><a href="#orcamento">Orçamento</a></li><li><a href="#contato">Contato</a></li></ul>
+      <a class="list-btn" href="#orcamento" aria-label="Ver minha lista de orçamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v17h14V4h-3M8 2.8h8v3.4H8zM8.5 11h7M8.5 15h5"/></svg><i id="qtd">0</i></a>
+    </nav>
+    <div class="hero-copy">
+      <small>Montagem e marcenaria em Blumenau</small>
+      <h1>O móvel certo para o seu espaço.</h1>
+      <p>Cozinhas, quartos, salas e espaços comerciais feitos na medida do seu ambiente e do jeito que você usa, em Blumenau e região.</p>
+      <div class="ctas"><a class="btn gold" href="#ambientes">Ver ambientes</a><a class="btn line" href="#orcamento">Pedir orçamento</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="orbit" id="projetos">
+  <div class="ring"></div><div class="dia" style="left:9%;top:46.5%"></div><div class="dia" style="left:91%;top:46.5%"></div>
+  <h2><span>Móveis</span> sob medida</h2>
+</section>
+
+<section class="wrap amb" id="ambientes">
+  <div class="dia"></div>
+  <div><h2>Ambientes</h2><div class="tabs" role="tablist" aria-label="Ambientes"></div></div>
+  <div class="panel" role="tabpanel" id="painel" aria-live="polite"><h3></h3><p></p><div class="cards"></div></div>
+</section>
+
+<section class="wrap" id="orcamento">
+  <div class="quote">
+    <div class="side"><img src="img/sala4.webp" alt="Sala com painel ripado, estantes e rack suspenso" loading="lazy"></div>
+    <form id="form">
+      <h2>Peça seu orçamento</h2>
+      <p>Conte o que você precisa. O pedido abre pronto no WhatsApp para você conferir e enviar.</p>
+      <ul id="lista" aria-label="Itens da sua lista"></ul>
+      <div class="two">
+        <label>Seu nome<input name="nome" autocomplete="name" required></label>
+        <label>Bairro<input name="bairro" autocomplete="address-level3"></label>
+      </div>
+      <div class="two">
+        <label>Ambiente<select name="ambiente"><option>Cozinha</option><option>Quarto</option><option>Sala</option><option>Escritório</option><option>Banheiro</option><option>Espaço comercial</option><option>Outro</option></select></label>
+        <label>Já tem as medidas?<select name="medidas"><option>Ainda não</option><option>Tenho medidas aproximadas</option><option>Tenho projeto pronto</option></select></label>
+      </div>
+      <label>O que você quer fazer<textarea name="msg"></textarea></label>
+      <button class="btn">Enviar pelo WhatsApp</button>
+      <p id="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="contato">
+  <svg viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#17301a" stroke="#e0b45c" stroke-width="5" d="M-10 30C200 40 420 120 720 118C1000 116 1230 40 1450 62V520H-10Z"/></svg>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#inicio"><b>L.J.</b><span>Montagem e Marcenaria Sob Medida</span></a>
+      <dl class="info"></dl>
+    </div>
+    <p class="copy">© 2026 L.J. Montagem e Marcenaria Sob Medida. Imagens ilustrativas.</p>
+  </div>
+</footer>
+
+<script>
+/* DADOS DA EMPRESA: preencha aqui. O que ficar vazio não aparece no site.
+   FOTOS REAIS: troque os arquivos da pasta img/ mantendo os mesmos nomes. */
+const EMPRESA = {
+  whatsapp: "",   // link do WhatsApp: só números, com 55 e DDD
+  telefone: "",   // como aparece escrito no site. Ex.: (47) 99999-9999
+  atende: "Blumenau e região",
+  horario: "",    // só segunda (8h às 18h) está confirmada; completar os outros dias
+  instagram: ""   // sem o @
+};
+
+const DESTAQUES = [
+  ["Cozinhas","cozinha1"],["Guarda-roupas","quarto0"],["Escritórios","escritorio0"],
+  ["Espaços comerciais","comercial0"],["Banheiros","banheiro0"],["Painéis de TV","sala0"]];
+const AMBIENTES = {
+  "Cozinha":["cozinha3","Tudo à mão, nada sobrando.",[
+    ["cozinha1","Armários e bancada","Portas e gavetas na medida da parede"],
+    ["cozinha3","Ilha ripada","Apoio para cozinhar e receber"],
+    ["cozinha4","Torre de fornos","Eletros embutidos na altura certa"],
+    ["cozinha2","Prateleiras com luz","Louças à vista e bancada iluminada"]]],
+  "Quarto":["quarto2","Um lugar para cada coisa.",[
+    ["quarto0","Guarda-roupa","Do piso ao teto, sem espaço perdido"],
+    ["quarto3","Cabideiro e gavetas","Divisões pensadas para as suas roupas"],
+    ["quarto1","Nichos com luz","Prateleiras abertas para o dia a dia"],
+    ["quarto2","Cabeceira ripada","Com criados-mudos combinando"]]],
+  "Sala":["sala0","O centro da casa, organizado.",[
+    ["sala0","Painel de TV","Ripado, com os fios escondidos"],
+    ["sala1","Estante","Livros e objetos em nichos iluminados"],
+    ["sala2","Rack suspenso","Gavetas e piso livre para limpar"],
+    ["sala3","Mesa de centro","No tamanho certo para o seu tapete"]]],
+  "Escritório":["escritorio2","Foco começa pela mesa.",[
+    ["escritorio3","Bancada de trabalho","Largura e altura para o seu uso"],
+    ["escritorio1","Estante de livros","Prateleiras em cima, portas embaixo"],
+    ["escritorio2","Gaveteiro","Embutido na própria bancada"],
+    ["escritorio0","Escritório completo","Mesa, estante e nichos em um conjunto"]]]
+};
+const $=s=>document.querySelector(s), foto=n=>`img/${n}.webp`, lista=new Set();
+const mais='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+      ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+$("#projetos").insertAdjacentHTML("beforeend",DESTAQUES.map(([n,f])=>`<article class="orb"><div class="pic"><img src="${foto(f)}" alt=""></div><button class="add" data-item="${n}" aria-label="Adicionar ${n} ao orçamento">${mais}</button><h3>${n}</h3><p>Sob orçamento</p></article>`).join(""));
+$(".tabs").innerHTML=Object.entries(AMBIENTES).map(([n,[f]])=>`<button class="tab" role="tab" aria-controls="painel" data-tab="${n}"><img src="${foto(f)}" alt="">${n}<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button>`).join("");
+function abrir(n){
+  const [,frase,itens]=AMBIENTES[n];
+  document.querySelectorAll(".tab").forEach(t=>{const s=t.dataset.tab===n;t.setAttribute("aria-selected",s);t.tabIndex=s?0:-1});
+  $(".panel h3").textContent=n;$(".panel>p").textContent=frase;
+  $(".cards").innerHTML=itens.map(([f,t,d])=>`<article class="card"><img src="${foto(f)}" alt="${t.toLowerCase()}"><h4>${t}</h4><p>${d}</p><button data-item="${t}">Adicionar</button></article>`).join("");
+  pintar();
+}
+function pintar(){
+  document.querySelectorAll("[data-item]").forEach(b=>{const s=lista.has(b.dataset.item);b.setAttribute("aria-pressed",s);
+    if(b.classList.contains("add"))b.innerHTML=s?ok:mais;else b.textContent=s?"Na lista":"Adicionar"});
+  $("#qtd").textContent=lista.size;
+  $("#lista").innerHTML=[...lista].map(i=>`<li><button type="button" data-tirar="${i}" aria-label="Tirar ${i} da lista">${i} ×</button></li>`).join("");
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab]"),i=e.target.closest("[data-item]"),r=e.target.closest("[data-tirar]");
+  if(t)abrir(t.dataset.tab);
+  if(i){const n=i.dataset.item;lista.has(n)?lista.delete(n):lista.add(n);pintar()}
+  if(r){lista.delete(r.dataset.tirar);pintar()}
+});
+$(".tabs").addEventListener("keydown",e=>{
+  const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();
+  const a=[...document.querySelectorAll(".tab")],x=a[(a.indexOf(document.activeElement)+d+a.length)%a.length];x.focus();abrir(x.dataset.tab)});
+abrir("Cozinha");
+
+const linhas=[["WhatsApp",EMPRESA.telefone,`https://wa.me/${EMPRESA.whatsapp}`],["Onde atende",EMPRESA.atende],["Horário",EMPRESA.horario],["Instagram",EMPRESA.instagram&&"@"+EMPRESA.instagram,`https://instagram.com/${EMPRESA.instagram}`]];
+$(".info").innerHTML=linhas.filter(l=>l[1]).map(([k,v,u])=>`<div><dt>${k}</dt><dd>${u?`<a href="${u}" target="_blank" rel="noopener">${v}</a>`:v}</dd></div>`).join("")+'<div><dt>Orçamento</dt><dd><a href="#orcamento">Montar meu pedido</a></dd></div>';
+
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  if(!EMPRESA.whatsapp){$("#aviso").textContent="Não foi possível abrir o WhatsApp. Nada foi enviado.";return}
+  const m=[`Olá! Meu nome é ${d.get("nome")} e quero um orçamento.`,`Ambiente: ${d.get("ambiente")}`,d.get("bairro")&&`Bairro: ${d.get("bairro")}`,`Medidas: ${d.get("medidas")}`,lista.size&&`Itens: ${[...lista].join(", ")}`,d.get("msg")].filter(Boolean).join("\n");
+  window.open(`https://wa.me/${EMPRESA.whatsapp}?text=${encodeURIComponent(m)}`,"_blank","noopener");
+});
+</script>
+</body>
+</html>
